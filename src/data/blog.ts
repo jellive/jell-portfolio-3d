@@ -22,45 +22,53 @@ export const BLOG: BlogLibrary = {
   position: [6, -15],
   posts: [
     {
-      id: "flutter-bridge",
-      title: "Flutter WebView Bridge 최적화: 3,341줄 코드 제거",
-      blurb: "빈자리 앱 Bridge 리팩터링에서 얻은 Clean Architecture 인사이트.",
-      date: "2025.01",
-      tags: ["Flutter", "Clean Architecture", "WebView"],
-      url: "https://blog.jell.kr",
-    },
-    {
-      id: "lidar-finiroom",
-      title: "LiDAR로 공간을 스캔하다: finiroom iOS 앱 개발기",
-      blurb: "ARKit + LiDAR로 실내 공간 3D 모델링한 기술적 도전과 해결책.",
-      date: "2024.06",
-      tags: ["iOS", "ARKit", "LiDAR"],
-      url: "https://blog.jell.kr",
-    },
-    {
-      id: "tdd-1156",
-      title: "TDD로 1,156개 테스트 작성하기",
-      blurb: "RED-GREEN-REFACTOR 사이클을 500+ 시간 지켜온 경험.",
-      date: "2024.12",
-      tags: ["TDD", "Flutter", "Testing"],
-      url: "https://blog.jell.kr",
-    },
-    {
-      id: "unity-react-bridge",
-      title: "Unity WebGL과 React 간 양방향 통신",
+      id: "rules-did-nothing-a-hook-did",
+      title:
+        '코딩 에이전트에게 "초록불을 믿지 마라" 는 규칙을 줬더니 아무것도 바뀌지 않았습니다. 막았더니 고쳤습니다',
       blurb:
-        "glinda AIMI 3D 쇼룸에서 JS ↔ Unity 0.1초 이내 통신을 달성한 방법.",
-      date: "2023.08",
-      tags: ["Unity", "WebGL", "React"],
-      url: "https://blog.jell.kr",
+        "스크립트가 없는 워크스페이스를 건너뛴 exit 0 을 통과로 믿은 사건과, 규칙 대신 훅으로 막은 기록.",
+      date: "2026.09",
+      tags: ["코딩 에이전트", "Claude Code", "측정"],
+      url: "https://blog.jell.kr/posts/dev/2026/09/21/rules-did-nothing-a-hook-did/",
     },
     {
-      id: "next14-migration",
-      title: "Next.js 14 App Router 마이그레이션 완전 가이드",
-      blurb: "Pages Router → App Router 전환의 함정과 해결책.",
-      date: "2024.03",
-      tags: ["Next.js", "React", "TypeScript"],
-      url: "https://blog.jell.kr",
+      id: "dependency-sweep-and-the-ci-that-ran-nothing",
+      title:
+        "의존성 취약점 228건을 정리하다가, 3주째 한 번도 안 돌던 테스트를 찾았습니다",
+      blurb:
+        "열 개 레포의 취약점 알림을 닫다가 발견한, 초록인데 아무것도 돌리지 않던 CI.",
+      date: "2026.09",
+      tags: ["의존성", "보안", "CI"],
+      url: "https://blog.jell.kr/posts/dev/2026/09/15/dependency-sweep-and-the-ci-that-ran-nothing/",
+    },
+    {
+      id: "flutter-clean-architecture-webview-bridge",
+      title:
+        "Flutter Clean Architecture + WebView 브릿지 패턴 — 네이티브와 웹의 경계를 넘다",
+      blurb:
+        "쿡팅 앱에서 어디까지 네이티브로 만들고 어디서부터 웹을 가져올지 정한 방법.",
+      date: "2026.03",
+      tags: ["Flutter", "Clean Architecture", "WebView"],
+      url: "https://blog.jell.kr/posts/dev/architecture/2026/03/16/flutter-clean-architecture-webview-bridge/",
+    },
+    {
+      id: "nestjs-bullmq-ai-microservice-architecture",
+      title: "NestJS + BullMQ로 AI 레시피 생성 마이크로서비스 구축하기",
+      blurb:
+        "15~30초 걸리는 AI 응답을 서버리스 타임아웃 밖으로 — 별도 서비스와 큐로 분리한 구조.",
+      date: "2026.03",
+      tags: ["NestJS", "BullMQ", "AI"],
+      url: "https://blog.jell.kr/posts/dev/architecture/2026/03/16/nestjs-bullmq-ai-microservice-architecture/",
+    },
+    {
+      id: "couple-planner-realtime-sync-conflict-resolution",
+      title:
+        "Next.js + Supabase로 커플 앱 실시간 동기화 구현하기 — 충돌 해결까지",
+      blurb:
+        "두 사람이 같은 데이터를 동시에 고칠 때 생기는 문제와 충돌 해결.",
+      date: "2026.03",
+      tags: ["Next.js", "Supabase", "Realtime"],
+      url: "https://blog.jell.kr/posts/dev/architecture/2026/03/16/couple-planner-realtime-sync-conflict-resolution/",
     },
   ],
 };
