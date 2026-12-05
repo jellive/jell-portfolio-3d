@@ -16,10 +16,14 @@ function SkillPlant({
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const baseY = 0;
+  const reduceMotion = useRef(
+    typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useFrame((state) => {
     if (!groupRef.current) return;
-    if (highlight) {
+    if (highlight && !reduceMotion.current) {
       groupRef.current.position.y =
         baseY + Math.sin(state.clock.elapsedTime * 4) * 0.08 + 0.15;
     } else {

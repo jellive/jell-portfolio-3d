@@ -4,21 +4,21 @@ import { useState } from "react";
 
 /**
  * Small share button: copies the current page URL to clipboard and shows
- * a "Copied!" toast for 1.5s. Falls back to a no-op when the API isn't
- * available (SSR, insecure context).
+ * a "URL copied" toast for 1.5s. Shows a failure toast when the clipboard
+ * API is blocked or unavailable (insecure context).
  */
 export function CopyUrlButton() {
-  const [toast, setToast] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
 
   async function copy() {
     if (typeof window === "undefined") return;
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setToast(true);
-      setTimeout(() => setToast(false), 1500);
+      setToast("URL copied");
     } catch {
-      /* clipboard blocked — silently ignore */
+      setToast("복사 못 했어요 — 주소창에서 복사해 주세요");
     }
+    setTimeout(() => setToast(null), 1500);
   }
 
   function shareX() {
@@ -54,7 +54,7 @@ export function CopyUrlButton() {
       </div>
       {toast && (
         <div className="rounded-md bg-amber-300/95 px-2 py-1 font-mono text-[10px] text-zinc-900">
-          Copied!
+          {toast}
         </div>
       )}
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useUIStore, useGameStore } from "@/stores/gameStore";
 import { SKILLS } from "@/data/skills";
 import { CAREER } from "@/data/career";
@@ -70,7 +71,7 @@ export function InfoPanel() {
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.code === "KeyE" || e.code === "Enter") {
+      if (e.code === "KeyE") {
         const current = useUIStore.getState().panelOpen;
         const target = useGameStore.getState().nearbyInteractable;
         if (current) {
@@ -105,7 +106,7 @@ export function InfoPanel() {
   }
 
   return (
-    <div className="pointer-events-auto absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(440px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-5 text-white shadow-2xl backdrop-blur">
+    <div className="pointer-events-auto absolute left-1/2 top-1/2 z-40 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto w-[min(440px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-5 text-white shadow-2xl backdrop-blur">
       {opened.type === "home" ? <HomeView data={opened.data} /> : null}
       {opened.type === "skill" ? <SkillView data={opened.data} /> : null}
       {opened.type === "career" ? <CareerView data={opened.data} /> : null}
@@ -153,7 +154,7 @@ function HomeView({ data }: { data: HomeIntro }) {
         {data.blurb}
       </div>
       <div className="mt-4 inline-flex items-center gap-2 rounded border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 text-xs font-mono font-bold text-emerald-300">
-        <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+        <span className="h-2 w-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
         {data.status}
       </div>
     </>
@@ -237,7 +238,7 @@ function ProjectView({ data: p }: { data: (typeof PROJECTS)[number] }) {
   const isArcade = p.id === "jell-arcade";
 
   if (playing && isArcade) {
-    return (
+    return createPortal(
       <div className="fixed inset-4 z-50 flex flex-col rounded-lg border border-white/20 bg-zinc-950 shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
           <span className="text-xs font-bold text-amber-200">
@@ -257,7 +258,8 @@ function ProjectView({ data: p }: { data: (typeof PROJECTS)[number] }) {
           className="flex-1 rounded-b-lg border-0"
           allow="autoplay; gamepad; fullscreen"
         />
-      </div>
+      </div>,
+      document.body,
     );
   }
 
@@ -285,7 +287,7 @@ function ProjectView({ data: p }: { data: (typeof PROJECTS)[number] }) {
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            className="inline-block rounded bg-orange-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-orange-400"
+            className="inline-block rounded bg-orange-500 px-3 py-1.5 text-xs font-bold text-zinc-900 hover:bg-orange-400"
           >
             ▶ Play here
           </button>

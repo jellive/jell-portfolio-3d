@@ -3,7 +3,7 @@
 // - cache-first for Next static assets + images/fonts
 // - lets the network handle everything else (HTML stays fresh)
 
-const CACHE = "jell-world-v1";
+const CACHE = "jell-world-v2";
 const STATIC_RE =
   /\/(_next\/static|favicon|.*\.(?:png|jpg|jpeg|svg|webp|woff2?))(?:\?|$)/i;
 

@@ -9,7 +9,8 @@ body {
 
 body {
   background: #ffc8a0;
-  color: #1a1a1a;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   overscroll-behavior: none;
   touch-action: none;
