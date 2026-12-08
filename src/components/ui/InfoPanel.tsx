@@ -94,14 +94,14 @@ export function InfoPanel() {
 
   const opened = resolve(panelOpen);
   const isOpen = opened !== null;
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  // 열리면 닫기 버튼으로 초점을 옮기고, 닫히면 열기 전 초점 자리로 돌려준다(그 요소가 아직 있을 때만).
-  // 닫기 버튼은 패널 맨 아래라 preventScroll 로 패널이 아래로 밀리지 않게 한다.
+  // 열리면 패널 자체(tabIndex -1)로 초점을 옮기고, 닫히면 열기 전 초점 자리로 돌려준다(그 요소가 아직 있을 때만).
+  // 버튼에 주면 Space(점프)가 그 버튼을 눌러 패널이 닫힌다. 패널에 주면 첫 Tab 이 패널 안 첫 버튼으로 간다.
   useEffect(() => {
     if (!isOpen) return;
     const previous = document.activeElement;
-    closeRef.current?.focus({ preventScroll: true });
+    panelRef.current?.focus({ preventScroll: true });
     return () => {
       if (previous instanceof HTMLElement && previous.isConnected) {
         previous.focus({ preventScroll: true });
@@ -124,7 +124,13 @@ export function InfoPanel() {
   }
 
   return (
-    <div className="pointer-events-auto absolute left-1/2 top-1/2 z-40 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto w-[min(440px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-5 text-white shadow-2xl backdrop-blur">
+    <div
+      ref={panelRef}
+      role="dialog"
+      tabIndex={-1}
+      aria-label={shortLabel(opened)}
+      className="pointer-events-auto absolute left-1/2 top-1/2 z-40 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto w-[min(440px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-5 text-white shadow-2xl outline-none backdrop-blur"
+    >
       {opened.type === "home" ? <HomeView data={opened.data} /> : null}
       {opened.type === "skill" ? <SkillView data={opened.data} /> : null}
       {opened.type === "career" ? <CareerView data={opened.data} /> : null}
@@ -133,7 +139,6 @@ export function InfoPanel() {
       {opened.type === "blog" ? <BlogView data={opened.data} /> : null}
 
       <button
-        ref={closeRef}
         type="button"
         lang="en"
         onClick={() => {
