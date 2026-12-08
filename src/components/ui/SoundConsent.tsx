@@ -78,13 +78,15 @@ export function SoundConsent() {
 
   if (!open) return null;
 
-  // Esc 로 닫히면(close 이벤트) "지금은 조용히" 와 같게 처리한다. 버튼으로 이미 정했으면 decided 가 막는다.
+  // Esc 로 닫히면 "지금은 조용히" 와 같게 처리한다. cancel 은 Esc 즉시 오지만 브라우저가 건너뛸 수 있고,
+  // close 는 늘 오지만 작업 큐로 늦게 온다 — 둘 다 받고, 먼저 온 쪽만 decided 가 통과시킨다.
   return (
     <dialog
       ref={dialogRef}
       lang={copy === COPY_EN ? "en" : "ko"}
       aria-labelledby="sound-consent-title"
       aria-describedby="sound-consent-body"
+      onCancel={() => decide(false)}
       onClose={() => decide(false)}
       className="pointer-events-auto m-auto w-[min(360px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-6 text-white shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
