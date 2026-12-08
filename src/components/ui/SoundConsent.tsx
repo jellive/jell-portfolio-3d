@@ -55,10 +55,14 @@ export function SoundConsent() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const decided = useRef(false);
 
-  // showModal 이 초점 이동·초점 가둠·Esc 닫기를 플랫폼에서 준다.
+  // showModal 이 초점 가둠·Esc 닫기를 플랫폼에서 준다. 초점은 버튼이 아니라 창 자체(tabIndex -1)에 둔다 —
+  // 버튼에 있으면 Space(점프)가 그 버튼을 눌러 동의가 저장된다. 첫 Tab 은 창 안 버튼으로 간다.
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (open && dialog && !dialog.open) dialog.showModal();
+    if (open && dialog && !dialog.open) {
+      dialog.showModal();
+      dialog.focus();
+    }
   }, [open]);
 
   function decide(accept: boolean) {
@@ -83,12 +87,13 @@ export function SoundConsent() {
   return (
     <dialog
       ref={dialogRef}
+      tabIndex={-1}
       lang={copy === COPY_EN ? "en" : "ko"}
       aria-labelledby="sound-consent-title"
       aria-describedby="sound-consent-body"
       onCancel={() => decide(false)}
       onClose={() => decide(false)}
-      className="pointer-events-auto m-auto w-[min(360px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-6 text-white shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="pointer-events-auto m-auto w-[min(360px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-6 text-white shadow-2xl outline-none backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
       <div id="sound-consent-title" className="text-xl font-bold mb-2">
         {copy.title}
