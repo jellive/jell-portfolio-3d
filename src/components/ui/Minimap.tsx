@@ -36,8 +36,6 @@ export function Minimap() {
     const dpr = window.devicePixelRatio || 1;
     canvas.width = SIZE * dpr;
     canvas.height = SIZE * dpr;
-    canvas.style.width = `${SIZE}px`;
-    canvas.style.height = `${SIZE}px`;
     ctx.scale(dpr, dpr);
 
     function draw() {
@@ -174,14 +172,16 @@ export function Minimap() {
   }, []);
 
   return (
-    <div
-      className="pointer-events-none absolute top-3 right-3 rounded-md border border-white/15 bg-black/60 p-1 shadow-lg backdrop-blur"
-      style={{ width: SIZE + 8 }}
-    >
-      <canvas ref={canvasRef} aria-label="minimap" />
+    // 화면 크기는 CSS 로 정한다: 기본 SIZE(168)px, 640px 미만에선 104px 로 줄여 그린 비트맵을 축소한다.
+    <div className="pointer-events-none w-[176px] max-sm:w-[112px] rounded-md border border-white/15 bg-black/60 p-1 shadow-lg backdrop-blur">
+      <canvas
+        ref={canvasRef}
+        aria-label="minimap"
+        className="block size-[168px] max-sm:size-[104px]"
+      />
       <div
         lang="en"
-        className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 px-1 pb-0.5 text-[8px] font-mono opacity-80"
+        className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 px-1 pb-0.5 text-xs font-mono opacity-80"
       >
         <span>■ career</span>
         <span>◆ project</span>

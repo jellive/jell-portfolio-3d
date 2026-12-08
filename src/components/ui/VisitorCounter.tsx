@@ -66,7 +66,7 @@ export function VisitorCounter() {
 
   if (count === null) return null;
   return (
-    <div className="pointer-events-none absolute top-[315px] right-3 flex items-center gap-1.5 rounded-md bg-black/60 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">
+    <div className="pointer-events-none flex items-center gap-1.5 rounded-md bg-black/60 px-3 py-1 font-mono text-xs text-white backdrop-blur">
       내 방문 <span className="text-amber-300">{count}</span>
     </div>
   );

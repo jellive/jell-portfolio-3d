@@ -39,15 +39,18 @@ export default function ClientApp({
     <KeyboardControls map={CONTROLS_MAP}>
       <div className="relative w-full h-full">
         <World isTouch={isTouch} />
-        <HUD isTouch={isTouch} />
-        <Minimap />
+        <HUD isTouch={isTouch}>
+          <KstClock />
+          <WeatherCard data={weather} />
+          <CopyUrlButton />
+        </HUD>
+        <div className="pointer-events-none absolute top-3 right-3 flex flex-col items-end gap-2">
+          <Minimap />
+          <GitHubStatsCard stats={githubStats} />
+          <VisitorCounter />
+        </div>
         <InfoPanel />
-        <GitHubStatsCard stats={githubStats} />
-        <KstClock />
-        <WeatherCard data={weather} />
         <FpsHud />
-        <CopyUrlButton />
-        <VisitorCounter />
         <GithubFooter />
         <RegisterSW />
         {isTouch ? <MobileControls /> : null}

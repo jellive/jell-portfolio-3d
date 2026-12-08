@@ -41,7 +41,7 @@ export function FpsHud() {
 
   if (!enabled) return null;
   return (
-    <div className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/60 px-2 py-1 font-mono text-[10px] text-white backdrop-blur">
+    <div className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-black/60 px-2 py-1 font-mono text-xs text-white backdrop-blur">
       {fps} fps
     </div>
   );

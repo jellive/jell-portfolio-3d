@@ -35,8 +35,8 @@ export function CopyUrlButton() {
   }
 
   return (
-    <div className="pointer-events-auto absolute top-28 left-3 flex flex-col items-start gap-1">
-      <div lang="en" className="flex gap-1">
+    <div className="pointer-events-auto flex flex-col items-start gap-1">
+      <div lang="en" className="flex gap-1 whitespace-nowrap">
         <button
           type="button"
           onClick={copy}
@@ -55,7 +55,7 @@ export function CopyUrlButton() {
       {toast && (
         <div
           role="status"
-          className="rounded-md bg-amber-300/95 px-2 py-1 font-mono text-[10px] text-zinc-900"
+          className="rounded-md bg-amber-300/95 px-2 py-1 font-mono text-xs text-zinc-900"
         >
           {toast}
         </div>

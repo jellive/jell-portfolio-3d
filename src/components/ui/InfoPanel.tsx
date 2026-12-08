@@ -367,7 +367,7 @@ function BlogView({ data }: { data: BlogLibrary }) {
             <div className="mt-1 text-xs text-zinc-300 leading-relaxed">
               {post.blurb}
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-1 text-[10px] font-mono opacity-70">
+            <div className="mt-2 flex flex-wrap items-center gap-1 text-xs font-mono opacity-70">
               <span>{post.date}</span>
               {post.tags.map((tag) => (
                 <span key={tag} className="rounded bg-white/10 px-1.5 py-0.5">
