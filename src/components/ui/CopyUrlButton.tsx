@@ -53,7 +53,10 @@ export function CopyUrlButton() {
         </button>
       </div>
       {toast && (
-        <div className="rounded-md bg-amber-300/95 px-2 py-1 font-mono text-[10px] text-zinc-900">
+        <div
+          role="status"
+          className="rounded-md bg-amber-300/95 px-2 py-1 font-mono text-[10px] text-zinc-900"
+        >
           {toast}
         </div>
       )}

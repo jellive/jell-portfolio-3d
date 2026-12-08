@@ -113,7 +113,10 @@ export function InfoPanel() {
     const target = resolve(nearby);
     if (!target) return null;
     return (
-      <div className="pointer-events-none absolute left-1/2 bottom-24 -translate-x-1/2 rounded-md bg-black/70 px-4 py-2 text-sm text-white backdrop-blur">
+      <div
+        role="status"
+        className="pointer-events-none absolute left-1/2 bottom-24 -translate-x-1/2 rounded-md bg-black/70 px-4 py-2 text-sm text-white backdrop-blur"
+      >
         <span className="text-amber-300 font-bold">E</span>
         <span className="ml-2">{shortLabel(target)} 살펴보기</span>
       </div>
