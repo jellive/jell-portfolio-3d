@@ -14,6 +14,7 @@ import { KstClock } from "./ui/KstClock";
 import { WeatherCard } from "./ui/WeatherCard";
 import { FpsHud } from "./ui/FpsHud";
 import { CopyUrlButton } from "./ui/CopyUrlButton";
+import { ListView } from "./ui/ListView";
 import { VisitorCounter } from "./ui/VisitorCounter";
 import { GithubFooter } from "./ui/GithubFooter";
 import { RegisterSW } from "./ui/RegisterSW";
@@ -43,6 +44,7 @@ export default function ClientApp({
           <KstClock />
           <WeatherCard data={weather} />
           <CopyUrlButton />
+          <ListView />
         </HUD>
         <div className="pointer-events-none absolute top-3 right-3 flex flex-col items-end gap-2">
           <Minimap />

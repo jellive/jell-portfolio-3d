@@ -19,7 +19,7 @@ type Resolved =
   | { type: "contact"; data: (typeof CONTACTS)[number] }
   | { type: "blog"; data: BlogLibrary };
 
-function resolve(id: string | null): Resolved | null {
+export function resolve(id: string | null): Resolved | null {
   if (!id) return null;
   const [type, key] = id.split(":");
   if (type === "home") {
@@ -47,7 +47,7 @@ function resolve(id: string | null): Resolved | null {
   return null;
 }
 
-function shortLabel(r: Resolved): string {
+export function shortLabel(r: Resolved): string {
   switch (r.type) {
     case "home":
       return `${r.data.alternateName} 소개`;
