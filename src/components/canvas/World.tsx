@@ -104,6 +104,8 @@ export default function World({ isTouch = false }: { isTouch?: boolean }) {
 
   return (
     <Canvas
+      role="img"
+      aria-label="3D 포트폴리오 월드"
       shadows={!isTouch}
       camera={{ position: [0, 6, 9], fov: 60, near: 0.1, far: 200 }}
       dpr={isTouch ? [0.75, 1] : [1, 1.5]}
