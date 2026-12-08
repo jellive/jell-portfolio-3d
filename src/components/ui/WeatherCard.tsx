@@ -7,7 +7,7 @@ export function WeatherCard({ data }: { data: Weather | null }) {
   return (
     <div
       lang="en"
-      className="pointer-events-none hidden sm:block rounded-md bg-black/60 px-3 py-2 font-mono text-xs text-white backdrop-blur"
+      className="pointer-events-none hidden sm:block hud-short:hidden rounded-md bg-black/60 px-3 py-2 font-mono text-xs text-white backdrop-blur"
     >
       <div>
         <span className="text-amber-300">SEOUL</span>{" "}

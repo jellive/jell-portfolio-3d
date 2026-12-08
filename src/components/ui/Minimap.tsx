@@ -172,16 +172,17 @@ export function Minimap() {
   }, []);
 
   return (
-    // 화면 크기는 CSS 로 정한다: 기본 SIZE(168)px, 640px 미만에선 104px 로 줄여 그린 비트맵을 축소한다.
-    <div className="pointer-events-none w-[176px] max-sm:w-[112px] rounded-md border border-white/15 bg-black/60 p-1 shadow-lg backdrop-blur">
+    // 화면 크기는 CSS 로 정한다: 기본 SIZE(168)px, 640px 미만에선 104px, 키가 낮은 화면(hud-short, globals.css)에선 88px 로
+    // 그린 비트맵을 축소한다. 높이가 낮으면 범례도 숨겨 오른쪽 아래 터치 버튼과 겹치지 않게 한다.
+    <div className="pointer-events-none w-[176px] max-sm:w-[112px] hud-short:w-[96px] rounded-md border border-white/15 bg-black/60 p-1 shadow-lg backdrop-blur">
       <canvas
         ref={canvasRef}
         aria-label="minimap"
-        className="block size-[168px] max-sm:size-[104px]"
+        className="block size-[168px] max-sm:size-[104px] hud-short:size-[88px]"
       />
       <div
         lang="en"
-        className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 px-1 pb-0.5 text-xs font-mono opacity-80"
+        className="hud-short:hidden mt-1 flex flex-wrap gap-x-2 gap-y-0.5 px-1 pb-0.5 text-xs font-mono opacity-80"
       >
         <span>■ career</span>
         <span>◆ project</span>

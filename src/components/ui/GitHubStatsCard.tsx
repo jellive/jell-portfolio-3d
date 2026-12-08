@@ -10,7 +10,7 @@ export function GitHubStatsCard({ stats }: { stats: GhStats | null }) {
       target="_blank"
       rel="noopener noreferrer"
       lang="en"
-      className="pointer-events-auto rounded-md bg-black/60 px-3 py-2 font-mono text-xs text-white backdrop-blur hover:bg-black/80"
+      className="pointer-events-auto hud-short:hidden rounded-md bg-black/60 px-3 py-2 font-mono text-xs text-white backdrop-blur hover:bg-black/80"
     >
       <div className="font-bold tracking-widest text-amber-300">GITHUB</div>
       <div className="opacity-75 mt-1">@jellive</div>

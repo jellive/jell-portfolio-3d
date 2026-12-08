@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* 키가 낮은 화면에서 HUD 묶음을 줄인다. 터치 기기는 아래 조작부(조이스틱·E/JUMP) 몫까지 비워야 해서 600px,
+   마우스 기기는 오른쪽 묶음이 화면 안에 들어오는 440px 이하에서만. */
+@custom-variant hud-short {
+  @media (max-height: 600px) and (hover: none) and (pointer: coarse),
+    (max-height: 440px) {
+    @slot;
+  }
+}
+
 html,
 body {
   height: 100%;
