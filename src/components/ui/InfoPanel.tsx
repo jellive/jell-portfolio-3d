@@ -129,6 +129,10 @@ export function InfoPanel() {
       role="dialog"
       tabIndex={-1}
       aria-label={shortLabel(opened)}
+      onKeyDown={(e) => {
+        // 패널 자체에 초점이 있을 때 Space 는 점프(window 리스너)만 — 패널 스크롤은 막는다.
+        if (e.key === " " && e.target === e.currentTarget) e.preventDefault();
+      }}
       className="pointer-events-auto absolute left-1/2 top-1/2 z-40 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto w-[min(440px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-5 text-white shadow-2xl outline-none backdrop-blur"
     >
       {opened.type === "home" ? <HomeView data={opened.data} /> : null}
