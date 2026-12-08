@@ -109,51 +109,58 @@ export function InfoPanel() {
     };
   }, [isOpen]);
 
-  if (!opened) {
-    const target = resolve(nearby);
-    if (!target) return null;
-    return (
-      <div
-        role="status"
-        className="pointer-events-none absolute left-1/2 bottom-24 -translate-x-1/2 rounded-md bg-black/70 px-4 py-2 text-sm text-white backdrop-blur"
-      >
-        <span className="text-amber-300 font-bold">E</span>
-        <span className="ml-2">{shortLabel(target)} 살펴보기</span>
-      </div>
-    );
-  }
+  // 근처 안내의 status 영역은 늘 붙어 있고 안의 글만 바뀐다 — 새로 붙는 live 영역은 낭독기가 놓칠 수 있다.
+  const target = opened ? null : resolve(nearby);
+  const hint = (
+    <div
+      role="status"
+      className="pointer-events-none absolute left-1/2 bottom-24 -translate-x-1/2"
+    >
+      {target ? (
+        <div className="rounded-md bg-black/70 px-4 py-2 text-sm text-white backdrop-blur">
+          <span className="text-amber-300 font-bold">E</span>
+          <span className="ml-2">{shortLabel(target)} 살펴보기</span>
+        </div>
+      ) : null}
+    </div>
+  );
+
+  if (!opened) return hint;
 
   return (
-    <div
-      ref={panelRef}
-      role="dialog"
-      tabIndex={-1}
-      aria-label={shortLabel(opened)}
-      onKeyDown={(e) => {
-        // 패널 자체에 초점이 있을 때 Space 는 점프(window 리스너)만 — 패널 스크롤은 막는다.
-        if (e.key === " " && e.target === e.currentTarget) e.preventDefault();
-      }}
-      className="pointer-events-auto absolute left-1/2 top-1/2 z-40 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto w-[min(440px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-5 text-white shadow-2xl outline-none backdrop-blur"
-    >
-      {opened.type === "home" ? <HomeView data={opened.data} /> : null}
-      {opened.type === "skill" ? <SkillView data={opened.data} /> : null}
-      {opened.type === "career" ? <CareerView data={opened.data} /> : null}
-      {opened.type === "project" ? <ProjectView data={opened.data} /> : null}
-      {opened.type === "contact" ? <ContactView data={opened.data} /> : null}
-      {opened.type === "blog" ? <BlogView data={opened.data} /> : null}
-
-      <button
-        type="button"
-        lang="en"
-        onClick={() => {
-          setPanel(null);
-          playClose();
+    <>
+      {hint}
+      <div
+        ref={panelRef}
+        role="dialog"
+        tabIndex={-1}
+        aria-label={shortLabel(opened)}
+        onKeyDown={(e) => {
+          // 패널 자체에 초점이 있을 때 Space 는 점프(window 리스너)만 — 패널 스크롤은 막는다.
+          if (e.key === " " && e.target === e.currentTarget) e.preventDefault();
         }}
-        className="mt-4 rounded bg-white/10 px-3 py-1 text-xs hover:bg-white/20"
+        className="pointer-events-auto absolute left-1/2 top-1/2 z-40 max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto w-[min(440px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-5 text-white shadow-2xl outline-none backdrop-blur"
       >
-        close (E / Esc)
-      </button>
-    </div>
+        {opened.type === "home" ? <HomeView data={opened.data} /> : null}
+        {opened.type === "skill" ? <SkillView data={opened.data} /> : null}
+        {opened.type === "career" ? <CareerView data={opened.data} /> : null}
+        {opened.type === "project" ? <ProjectView data={opened.data} /> : null}
+        {opened.type === "contact" ? <ContactView data={opened.data} /> : null}
+        {opened.type === "blog" ? <BlogView data={opened.data} /> : null}
+
+        <button
+          type="button"
+          lang="en"
+          onClick={() => {
+            setPanel(null);
+            playClose();
+          }}
+          className="mt-4 rounded bg-white/10 px-3 py-1 text-xs hover:bg-white/20"
+        >
+          close (E / Esc)
+        </button>
+      </div>
+    </>
   );
 }
 

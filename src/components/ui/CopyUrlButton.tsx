@@ -52,14 +52,14 @@ export function CopyUrlButton() {
           share to X
         </button>
       </div>
-      {toast && (
-        <div
-          role="status"
-          className="rounded-md bg-amber-300/95 px-2 py-1 font-mono text-xs text-zinc-900"
-        >
-          {toast}
-        </div>
-      )}
+      {/* status 영역은 늘 붙어 있고 토스트만 안에서 나타난다 */}
+      <div role="status">
+        {toast && (
+          <div className="rounded-md bg-amber-300/95 px-2 py-1 font-mono text-xs text-zinc-900">
+            {toast}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
