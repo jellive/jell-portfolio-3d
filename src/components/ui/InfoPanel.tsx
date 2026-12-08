@@ -95,14 +95,24 @@ export function InfoPanel() {
   const opened = resolve(panelOpen);
   const isOpen = opened !== null;
   const panelRef = useRef<HTMLDivElement>(null);
+  const returnFocusRef = useRef<Element | null>(null);
+  const openedId = opened ? panelOpen : null;
 
-  // 열리면 패널 자체(tabIndex -1)로 초점을 옮기고, 닫히면 열기 전 초점 자리로 돌려준다(그 요소가 아직 있을 때만).
-  // 버튼에 주면 Space(점프)가 그 버튼을 눌러 패널이 닫힌다. 패널에 주면 첫 Tab 이 패널 안 첫 버튼으로 간다.
+  // 열리거나 다른 항목으로 바뀌면 패널 자체(tabIndex -1)로 초점을 옮기고, 닫히면 마지막으로 연 자리(패널 밖)로 돌려준다
+  // (그 요소가 아직 있을 때만). 버튼에 주면 Space(점프)가 그 버튼을 눌러 패널이 닫힌다. 패널에 주면 첫 Tab 이 패널 안 첫 버튼으로 간다.
+  useEffect(() => {
+    if (!openedId) return;
+    const previous = document.activeElement;
+    if (!panelRef.current?.contains(previous))
+      returnFocusRef.current = previous;
+    panelRef.current?.focus({ preventScroll: true });
+  }, [openedId]);
+
   useEffect(() => {
     if (!isOpen) return;
-    const previous = document.activeElement;
-    panelRef.current?.focus({ preventScroll: true });
     return () => {
+      const previous = returnFocusRef.current;
+      returnFocusRef.current = null;
       if (previous instanceof HTMLElement && previous.isConnected) {
         previous.focus({ preventScroll: true });
       }
