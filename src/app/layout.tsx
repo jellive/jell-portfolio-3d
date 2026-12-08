@@ -53,6 +53,7 @@ export default function RootLayout({
       <body className="h-full bg-[#ffc8a0] text-white overflow-hidden">
         <noscript>
           <div
+            lang="en"
             style={{
               position: "fixed",
               inset: 0,

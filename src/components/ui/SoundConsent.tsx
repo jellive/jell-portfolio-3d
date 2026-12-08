@@ -82,6 +82,7 @@ export function SoundConsent() {
   return (
     <dialog
       ref={dialogRef}
+      lang={copy === COPY_EN ? "en" : "ko"}
       aria-labelledby="sound-consent-title"
       aria-describedby="sound-consent-body"
       onClose={() => decide(false)}

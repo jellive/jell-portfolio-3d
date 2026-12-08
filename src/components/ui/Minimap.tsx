@@ -179,7 +179,10 @@ export function Minimap() {
       style={{ width: SIZE + 8 }}
     >
       <canvas ref={canvasRef} aria-label="minimap" />
-      <div className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 px-1 pb-0.5 text-[8px] font-mono opacity-80">
+      <div
+        lang="en"
+        className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 px-1 pb-0.5 text-[8px] font-mono opacity-80"
+      >
         <span>■ career</span>
         <span>◆ project</span>
         <span>● contact</span>

@@ -18,7 +18,10 @@ export function HUD({ isTouch = false }: { isTouch?: boolean }) {
 
   return (
     <div className="pointer-events-none absolute inset-0 select-none">
-      <div className="absolute top-3 left-3 rounded-md bg-black/60 px-3 py-2 font-mono text-xs text-white backdrop-blur">
+      <div
+        lang="en"
+        className="absolute top-3 left-3 rounded-md bg-black/60 px-3 py-2 font-mono text-xs text-white backdrop-blur"
+      >
         <div className="font-bold tracking-widest">JELL WORLD</div>
         <div className="opacity-75 mt-1">
           x {position[0].toFixed(1)} · y {position[1].toFixed(1)} · z{" "}
@@ -29,7 +32,10 @@ export function HUD({ isTouch = false }: { isTouch?: boolean }) {
       {!isTouch ? (
         <div className="absolute bottom-3 left-3 flex items-end gap-1">
           {!hintCollapsed ? (
-            <div className="rounded-md bg-black/60 px-3 py-2 font-mono text-[11px] leading-tight text-white backdrop-blur">
+            <div
+              lang="en"
+              className="rounded-md bg-black/60 px-3 py-2 font-mono text-[11px] leading-tight text-white backdrop-blur"
+            >
               <div>
                 <span className="text-amber-300">WASD</span> move
               </div>
@@ -54,6 +60,7 @@ export function HUD({ isTouch = false }: { isTouch?: boolean }) {
 
       <button
         type="button"
+        lang="en"
         onClick={onToggleSound}
         className="pointer-events-auto absolute top-16 left-3 rounded-md bg-black/60 px-3 py-2 font-mono text-xs text-white backdrop-blur hover:bg-black/80"
       >

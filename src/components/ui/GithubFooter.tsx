@@ -6,7 +6,10 @@ const ARCADE = "https://arcade.jell.kr";
 
 export function GithubFooter() {
   return (
-    <div className="pointer-events-auto absolute bottom-20 sm:bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+    <div
+      lang="en"
+      className="pointer-events-auto absolute bottom-20 sm:bottom-3 left-1/2 -translate-x-1/2 flex gap-2"
+    >
       <a
         href={REPO}
         target="_blank"

@@ -11,7 +11,7 @@ export function LoadingScreen() {
       style={{ background: "#ffc8a0" }}
     >
       <div className="flex flex-col items-center gap-4 text-zinc-900">
-        <div className="text-2xl font-mono font-bold tracking-widest">
+        <div lang="en" className="text-2xl font-mono font-bold tracking-widest">
           JELL WORLD
         </div>
         <div

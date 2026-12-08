@@ -36,7 +36,7 @@ export function CopyUrlButton() {
 
   return (
     <div className="pointer-events-auto absolute top-28 left-3 flex flex-col items-start gap-1">
-      <div className="flex gap-1">
+      <div lang="en" className="flex gap-1">
         <button
           type="button"
           onClick={copy}

@@ -135,6 +135,7 @@ export function InfoPanel() {
       <button
         ref={closeRef}
         type="button"
+        lang="en"
         onClick={() => {
           setPanel(null);
           playClose();
@@ -264,11 +265,12 @@ function ProjectView({ data: p }: { data: (typeof PROJECTS)[number] }) {
     return createPortal(
       <div className="fixed inset-4 z-50 flex flex-col rounded-lg border border-white/20 bg-zinc-950 shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
-          <span className="text-xs font-bold text-amber-200">
+          <span lang="en" className="text-xs font-bold text-amber-200">
             🕹️ Jell Arcade — playing in voxel world
           </span>
           <button
             type="button"
+            lang="en"
             onClick={() => setPlaying(false)}
             className="rounded bg-white/10 px-2 py-1 text-xs hover:bg-white/20"
           >
@@ -296,7 +298,10 @@ function ProjectView({ data: p }: { data: (typeof PROJECTS)[number] }) {
           {p.emoji}
         </div>
         <div>
-          <div className="text-xs uppercase tracking-widest opacity-60">
+          <div
+            lang="en"
+            className="text-xs uppercase tracking-widest opacity-60"
+          >
             project
           </div>
           <div className="text-xl font-bold">{p.name}</div>
@@ -309,6 +314,7 @@ function ProjectView({ data: p }: { data: (typeof PROJECTS)[number] }) {
         {isArcade ? (
           <button
             type="button"
+            lang="en"
             onClick={() => setPlaying(true)}
             className="inline-block rounded bg-orange-500 px-3 py-1.5 text-xs font-bold text-zinc-900 hover:bg-orange-400"
           >
@@ -320,6 +326,7 @@ function ProjectView({ data: p }: { data: (typeof PROJECTS)[number] }) {
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
+            lang="en"
             className="inline-block rounded bg-amber-300 px-3 py-1.5 text-xs font-bold text-zinc-900 hover:bg-amber-200"
           >
             visit ↗
@@ -338,7 +345,10 @@ function BlogView({ data }: { data: BlogLibrary }) {
           📚
         </div>
         <div>
-          <div className="text-xs uppercase tracking-widest opacity-60">
+          <div
+            lang="en"
+            className="text-xs uppercase tracking-widest opacity-60"
+          >
             blog library
           </div>
           <div className="text-xl font-bold">{data.name}</div>
@@ -389,7 +399,10 @@ function ContactView({ data: c }: { data: (typeof CONTACTS)[number] }) {
           style={{ background: c.color }}
         />
         <div>
-          <div className="text-xs uppercase tracking-widest opacity-60">
+          <div
+            lang="en"
+            className="text-xs uppercase tracking-widest opacity-60"
+          >
             contact
           </div>
           <div className="text-xl font-bold">{c.label}</div>
@@ -402,6 +415,7 @@ function ContactView({ data: c }: { data: (typeof CONTACTS)[number] }) {
         href={c.href}
         target="_blank"
         rel="noopener noreferrer"
+        lang="en"
         className="mt-4 inline-block rounded bg-amber-300 px-3 py-1.5 text-xs font-bold text-zinc-900 hover:bg-amber-200"
       >
         open ↗
