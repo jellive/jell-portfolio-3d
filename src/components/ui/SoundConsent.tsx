@@ -77,6 +77,8 @@ export function SoundConsent() {
     } catch {
       // 저장이 막혀도 이번 선택은 존중한다 — 모달이 남아 있는 것이 더 나쁘다.
     }
+    // 지우기 전에 닫아야 플랫폼이 초점을 열기 전 자리로 돌려준다. 여기서 오는 close 이벤트는 decided 가 막는다.
+    if (dialogRef.current?.open) dialogRef.current.close();
     setDismissed(true);
   }
 
