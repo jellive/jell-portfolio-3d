@@ -154,7 +154,10 @@ export function InfoPanel() {
         {opened.type === "home" ? <HomeView data={opened.data} /> : null}
         {opened.type === "skill" ? <SkillView data={opened.data} /> : null}
         {opened.type === "career" ? <CareerView data={opened.data} /> : null}
-        {opened.type === "project" ? <ProjectView data={opened.data} /> : null}
+        {/* key: 다른 프로젝트로 바뀌면 상태(Play here 로 연 iframe)를 새로 시작한다 */}
+        {opened.type === "project" ? (
+          <ProjectView key={opened.data.id} data={opened.data} />
+        ) : null}
         {opened.type === "contact" ? <ContactView data={opened.data} /> : null}
         {opened.type === "blog" ? <BlogView data={opened.data} /> : null}
 
