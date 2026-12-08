@@ -198,15 +198,19 @@ function SkillView({ data: skill }: { data: (typeof SKILLS)[number] }) {
       <div className="mt-4 text-sm leading-relaxed text-zinc-200">
         {skill.blurb}
       </div>
-      <div className="mt-3 flex gap-1">
+      <div className="mt-3 flex items-center gap-1">
         {[1, 2, 3].map((n) => (
           <div
             key={n}
+            aria-hidden="true"
             className={`h-2 w-8 rounded ${
-              n <= skill.level ? "bg-amber-300" : "bg-zinc-700"
+              n <= skill.level ? "bg-amber-300" : "bg-zinc-500"
             }`}
           />
         ))}
+        <span className="ml-1 font-mono text-xs text-zinc-300">
+          Lv {skill.level}/3
+        </span>
       </div>
     </>
   );
