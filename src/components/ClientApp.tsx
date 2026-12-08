@@ -53,7 +53,8 @@ export default function ClientApp({
         </div>
         <InfoPanel />
         <FpsHud />
-        <GithubFooter />
+        {/* 터치 화면에선 아래 조작부와 겹친다 — linkedin·arcade 는 list view 의 contact·projects 로 닿는다 */}
+        {isTouch ? null : <GithubFooter />}
         <RegisterSW />
         {isTouch ? <MobileControls /> : null}
         <SoundConsent />
