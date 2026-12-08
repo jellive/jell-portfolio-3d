@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useUIStore } from "@/stores/gameStore";
 import { setSoundEnabled } from "@/lib/audio";
 import { useHydrated } from "@/lib/useHydrated";
@@ -52,8 +52,18 @@ export function SoundConsent() {
       ? COPY_KO
       : COPY_EN;
   const open = hydrated && needsConsent && !dismissed;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const decided = useRef(false);
+
+  // showModal 이 초점 이동·초점 가둠·Esc 닫기를 플랫폼에서 준다.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (open && dialog && !dialog.open) dialog.showModal();
+  }, [open]);
 
   function decide(accept: boolean) {
+    if (decided.current) return;
+    decided.current = true;
     if (accept) {
       toggleSound();
       void setSoundEnabled(true);
@@ -68,30 +78,40 @@ export function SoundConsent() {
 
   if (!open) return null;
 
+  // Esc 로 닫히면(close 이벤트) "지금은 조용히" 와 같게 처리한다. 버튼으로 이미 정했으면 decided 가 막는다.
   return (
-    <div className="pointer-events-auto fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-sm">
-      <div className="w-[min(360px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-6 text-white shadow-2xl">
-        <div className="text-xl font-bold mb-2">{copy.title}</div>
-        <div className="text-sm leading-relaxed text-zinc-300 mb-5">
-          {copy.body}
-        </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => decide(true)}
-            className="flex-1 rounded bg-amber-300 px-3 py-2 text-sm font-bold text-zinc-900 hover:bg-amber-200"
-          >
-            {copy.yes}
-          </button>
-          <button
-            type="button"
-            onClick={() => decide(false)}
-            className="flex-1 rounded bg-white/10 px-3 py-2 text-sm font-bold hover:bg-white/20"
-          >
-            {copy.no}
-          </button>
-        </div>
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="sound-consent-title"
+      aria-describedby="sound-consent-body"
+      onClose={() => decide(false)}
+      className="pointer-events-auto m-auto w-[min(360px,92vw)] rounded-lg border border-white/10 bg-zinc-900/95 p-6 text-white shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+    >
+      <div id="sound-consent-title" className="text-xl font-bold mb-2">
+        {copy.title}
       </div>
-    </div>
+      <div
+        id="sound-consent-body"
+        className="text-sm leading-relaxed text-zinc-300 mb-5"
+      >
+        {copy.body}
+      </div>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => decide(true)}
+          className="flex-1 rounded bg-amber-300 px-3 py-2 text-sm font-bold text-zinc-900 hover:bg-amber-200"
+        >
+          {copy.yes}
+        </button>
+        <button
+          type="button"
+          onClick={() => decide(false)}
+          className="flex-1 rounded bg-white/10 px-3 py-2 text-sm font-bold hover:bg-white/20"
+        >
+          {copy.no}
+        </button>
+      </div>
+    </dialog>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useUIStore, useGameStore } from "@/stores/gameStore";
 import { SKILLS } from "@/data/skills";
@@ -93,6 +93,21 @@ export function InfoPanel() {
   }, [setPanel]);
 
   const opened = resolve(panelOpen);
+  const isOpen = opened !== null;
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // 열리면 닫기 버튼으로 초점을 옮기고, 닫히면 열기 전 초점 자리로 돌려준다(그 요소가 아직 있을 때만).
+  // 닫기 버튼은 패널 맨 아래라 preventScroll 로 패널이 아래로 밀리지 않게 한다.
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement;
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (previous instanceof HTMLElement && previous.isConnected) {
+        previous.focus({ preventScroll: true });
+      }
+    };
+  }, [isOpen]);
 
   if (!opened) {
     const target = resolve(nearby);
@@ -115,6 +130,7 @@ export function InfoPanel() {
       {opened.type === "blog" ? <BlogView data={opened.data} /> : null}
 
       <button
+        ref={closeRef}
         type="button"
         onClick={() => {
           setPanel(null);
