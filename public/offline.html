@@ -38,12 +38,11 @@
     <main>
       <div>
         <h1>offline</h1>
-        <p>You are offline. Reconnect and the page will load again.</p>
-        <p>
-          If this is the first visit on this connection, please come back
-          online.
-        </p>
+        <p>You are offline. This page will reload when you are back online.</p>
       </div>
     </main>
+    <script>
+      window.addEventListener("online", () => location.reload());
+    </script>
   </body>
 </html>
