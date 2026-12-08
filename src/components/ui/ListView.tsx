@@ -9,7 +9,15 @@ import { PROJECTS } from "@/data/projects";
 import { CONTACTS } from "@/data/contact";
 import { BLOG } from "@/data/blog";
 import { playInteract } from "@/lib/audio";
+import { CONTROLS_MAP } from "@/types/controls";
 import { resolve, shortLabel } from "./InfoPanel";
+
+// 목록 안에서 누른 게임 키(이동·점프·E)는 window 의 게임 리스너로 보내지 않는다.
+// Enter·위아래 화살표(목록 실행·스크롤)와 Esc(패널 닫기)·Tab 은 그대로 둔다. Space 는 버튼 실행만 되고 점프는 안 된다.
+const PASS_THROUGH = new Set(["Enter", "ArrowUp", "ArrowDown"]);
+const GAME_KEYS = new Set(
+  CONTROLS_MAP.flatMap((c) => c.keys).filter((k) => !PASS_THROUGH.has(k)),
+);
 
 // 걷지 않고도 모든 패널에 닿는 길(키보드·화면낭독기). 패널 id 는 InfoPanel resolve() 형식.
 const GROUPS: { name: string; ids: string[] }[] = [
@@ -44,6 +52,9 @@ export function ListView() {
   return (
     <details
       onToggle={(e) => setOpen(e.currentTarget.open)}
+      onKeyDown={(e) => {
+        if (GAME_KEYS.has(e.code)) e.nativeEvent.stopPropagation();
+      }}
       className="pointer-events-auto relative z-30 max-w-full"
     >
       {/* 키가 낮은 터치 화면에선 아래 조이스틱에 닿지 않게 위아래 여백을 줄인다 */}
