@@ -201,4 +201,15 @@ export const PROJECTS: Project[] = [
     shape: "tower",
     position: [-20, 20],
   },
+  {
+    id: "last-boss",
+    name: "LAST BOSS",
+    emoji: "👹",
+    blurb:
+      "용사에게 들키지 않게 져 줘야 하는 최종 보스 액션 프로토타입. 바닐라 JS + Canvas 2D. itch.io 공개.",
+    url: "https://castamu.itch.io/last-boss",
+    color: "#b3262e",
+    shape: "gamepad",
+    position: [-20, 22],
+  },
 ];
