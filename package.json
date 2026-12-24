@@ -28,23 +28,5 @@
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
-  },
-  "pnpm": {
-    "overrides": {
-      "brace-expansion@1": ">=1.1.21 <2.0.0",
-      "brace-expansion@2": ">=2.1.4 <3.0.0",
-      "brace-expansion@5": ">=5.0.12 <6.0.0",
-      "@babel/core": ">=7.29.6 <8.0.0",
-      "browserslist": ">=4.28.7 <5.0.0",
-      "js-yaml": ">=4.3.1 <5.0.0",
-      "nanoid": ">=3.3.18 <4.0.0",
-      "fflate": ">=0.8.3 <1.0.0",
-      "postcss": ">=8.5.23 <9.0.0",
-      "cross-spawn": ">=7.1.2 <8.0.0",
-      "zod": ">=4.6.6 <5.0.0",
-      "semver@7": ">=7.8.6 <8.0.0",
-      "semver@6": ">=6.3.2 <7.0.0",
-      "minimatch@10": ">=11.0.8 <12.0.0"
-    }
   }
 }
