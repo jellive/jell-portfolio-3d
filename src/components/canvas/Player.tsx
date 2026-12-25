@@ -16,6 +16,9 @@ import { playJump, playFootstep, setBgmZone, type BgmZone } from "@/lib/audio";
 
 const SPEED = 5;
 const JUMP_IMPULSE = 6;
+const SPAWN: [number, number, number] = [0, 4, 0];
+// 땅 윗면은 y=0 이다. 여기까지 내려왔으면 가장자리 밖으로 떨어진 것이다.
+const FALL_LIMIT_Y = -10;
 const CAMERA_OFFSET = new THREE.Vector3(0, 6, 9);
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -50,6 +53,14 @@ export function Player() {
 
   useFrame((state, delta) => {
     if (!body.current) return;
+    if (body.current.translation().y < FALL_LIMIT_Y) {
+      const [x, y, z] = SPAWN;
+      body.current.setTranslation({ x, y, z }, true);
+      body.current.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      // 카메라도 같이 옮긴다 — 보간에 맡기면 화면이 맵을 가로질러 쓸려 온다.
+      state.camera.position.set(x, y, z).add(CAMERA_OFFSET);
+      tmpRef.current.smoothedLookAt.set(x, y + 1, z);
+    }
     const { forward, backward, left, right, jump } = get();
     const mobile = useMobileInputStore.getState();
     const linvel = body.current.linvel();
@@ -138,7 +149,7 @@ export function Player() {
     <RigidBody
       ref={body}
       colliders={false}
-      position={[0, 4, 0]}
+      position={SPAWN}
       enabledRotations={[false, false, false]}
       linearDamping={0.5}
       mass={1}
