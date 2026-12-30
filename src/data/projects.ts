@@ -217,8 +217,7 @@ export const PROJECTS: Project[] = [
     name: "LAST BOSS",
     emoji: "👹",
     blurb:
-      "용사에게 들키지 않게 져 줘야 하는 최종 보스 액션 프로토타입. 바닐라 JS + Canvas 2D. itch.io 공개.",
-    url: "https://castamu.itch.io/last-boss",
+      "용사에게 들키지 않게 져 줘야 하는 최종 보스 액션. 브라우저 프로토타입으로 시작해 Steam용 Unity 판을 제작 중.",
     color: "#b3262e",
     shape: "gamepad",
     position: [-20, 22],
