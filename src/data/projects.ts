@@ -22,6 +22,17 @@ export const PROJECTS: Project[] = [
     position: [-20, -16],
   },
   {
+    id: "note-takeback",
+    name: "note-takeback",
+    emoji: "↩️",
+    blurb:
+      "AI가 다시 쓴 노트에서 바뀐 것을 한 건씩 보고 하나만 무르는 도구. TypeScript + React. 모델 5개를 직접 잰 기록 포함.",
+    url: "https://jellive.github.io/note-takeback/",
+    color: "#e3b257",
+    shape: "tower",
+    position: [-20, -20],
+  },
+  {
     id: "wecanner",
     name: "Wecanner",
     emoji: "📅",
